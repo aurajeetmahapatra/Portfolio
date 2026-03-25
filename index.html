@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurajeet Mahapatra — Product Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* ── Tokens ─────────────────────────────────────────── */
+        :root {
+          --bg:              #0A0A0B;
+          --surface:         #111114;
+          --surface-2:       #18181C;
+          --surface-3:       #1F1F25;
+          --border:          rgba(255,255,255,0.07);
+          --border-hover:    rgba(255,255,255,0.15);
+          --text:            #F2F0EB;
+          --text-sec:        #A8A49D;
+          --text-muted:      #5C5955;
+          --accent:          #C9A84C;
+          --accent-dim:      rgba(201,168,76,0.12);
+          --accent-glow:     rgba(201,168,76,0.25);
+          --font-display:    'Cormorant Garamond', serif;
+          --font-body:       'DM Sans', sans-serif;
+          --font-mono:       'JetBrains Mono', monospace;
+          --radius:          6px;
+          --radius-lg:       12px;
+          --max-w:           800px;
+          --max-w-wide:      1100px;
+        }
+
+        /* ── Reset ──────────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; cursor: none !important; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; }
+        img { display: block; max-width: 100%; }
+
+        /* ── Grain overlay ──────────────────────────────────── */
+        body::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          pointer-events: none;
+          opacity: 0.035;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+          background-size: 200px 200px;
+        }
+
+        /* ── Custom cursor ──────────────────────────────────── */
+        #cursor {
+          position: fixed;
+          width: 8px; height: 8px;
+          background: var(--accent);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 99999;
+          transform: translate(-50%, -50%);
+          transition: width 0.2s, height 0.2s, opacity 0.2s;
+        }
+        #cursor-ring {
+          position: fixed;
+          width: 32px; height: 32px;
+          border: 1px solid rgba(201,168,76,0.4);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 99998;
+          transform: translate(-50%, -50%);
+          transition: width 0.35s cubic-bezier(0.16,1,0.3,1),
+                      height 0.35s cubic-bezier(0.16,1,0.3,1),
+                      opacity 0.2s;
+        }
+        body:has(a:hover) #cursor-ring,
+        body:has(button:hover) #cursor-ring { width: 48px; height: 48px; opacity: 0.6; }
+
+        /* ── Scrollbar ──────────────────────────────────────── */
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 2px; }
+
+        /* ── Selection ──────────────────────────────────────── */
+        ::selection { background: var(--accent-dim); color: var(--accent); }
+
+        /* ── Containers ─────────────────────────────────────── */
+        .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+        .container--wide { max-width: var(--max-w-wide); }
+
+        /* ── Loader ─────────────────────────────────────────── */
+        #loader {
+          position: fixed; inset: 0; background: #0A0A0B;
+          display: flex; align-items: center; justify-content: center;
+          z-index: 99997; transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #loader.hidden { opacity: 0; visibility: hidden; }
+        #loader-inner { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+        #loader-logo { animation: loader-pulse 1.4s ease-in-out infinite; }
+        @keyframes loader-pulse { 0%,100%{opacity:0.4;transform:scale(0.95)} 50%{opacity:1;transform:scale(1)} }
+        #loader-line { width: 120px; height: 1px; background: rgba(255,255,255,0.08); border-radius: 1px; overflow: hidden; }
+        #loader-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.05s linear; border-radius: 1px; }
+
+        /* ── Nav ────────────────────────────────────────────── */
+        #nav {
+          position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+          display: flex; justify-content: space-between; align-items: center;
+          padding: 20px 40px;
+          background: transparent;
+          transition: background 0.4s, border-color 0.4s, padding 0.4s;
+          border-bottom: 1px solid transparent;
+        }
+        #nav.scrolled {
+          background: rgba(10,10,11,0.85);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-bottom-color: var(--border);
+          padding: 14px 40px;
+        }
+        .nav-logo {
+          font-family: var(--font-mono); font-size: 13px; font-weight: 400;
+          letter-spacing: 0.08em; color: var(--accent); text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a {
+          font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em;
+          color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        #nav-progress {
+          position: absolute; bottom: -1px; left: 0;
+          height: 1px; width: 0%; background: var(--accent);
+          transition: width 0.1s linear;
+        }
+
+        /* ── Buttons ────────────────────────────────────────── */
+        .btn {
+          display: inline-flex; align-items: center; gap: 10px;
+          padding: 13px 24px;
+          font-family: var(--font-mono); font-size: 12px; font-weight: 400;
+          letter-spacing: 0.1em; text-transform: uppercase;
+          text-decoration: none; border-radius: var(--radius); border: none;
+          transition: all 0.25s cubic-bezier(0.16,1,0.3,1); white-space: nowrap;
+        }
+        .btn-primary { background: var(--accent); color: #0A0A0B; }
+        .btn-primary:hover { background: #D4B56A; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.25); }
+        .btn-secondary { background: transparent; color: var(--text-sec); border: 1px solid var(--border); }
+        .btn-secondary:hover { border-color: var(--border-hover); color: var(--text); background: var(--surface); }
+
+        /* ── Section base ───────────────────────────────────── */
+        section { padding: 110px 0; }
+        section + section { border-top: 1px solid var(--border); }
+        .section-label {
+          display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 400;
+          letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px;
+        }
+        .section-title {
+          font-family: var(--font-display); font-size: clamp(32px, 5vw, 56px); font-weight: 300;
+          letter-spacing: -0.02em; color: var(--text); margin-bottom: 52px; line-height: 1.05;
+        }
+        .section-sub {
+          font-size: 16px; color: var(--text-muted); margin-top: -36px;
+          margin-bottom: 40px; max-width: 560px; line-height: 1.6;
+        }
+        .accent-bar {
+          width: 48px; height: 1px;
+          background: linear-gradient(to right, var(--accent), transparent);
+          margin-bottom: 40px;
+        }
+
+        /* ── Hero ───────────────────────────────────────────── */
+        #hero {
+          min-height: 100vh; display: flex; align-items: center;
+          padding: 130px 0 90px; border-top: none; overflow: hidden;
+        }
+        .hero-layout {
+          display: grid; grid-template-columns: 55fr 45fr; align-items: center;
+          width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 48px; gap: 0;
+        }
+        .hero-name {
+          font-family: var(--font-display); font-size: clamp(60px, 10vw, 108px);
+          font-weight: 300; letter-spacing: -0.03em; line-height: 0.95;
+          color: var(--text); margin-bottom: 32px;
+        }
+        .hero-tagline {
+          font-family: var(--font-display); font-size: clamp(16px, 1.8vw, 20px);
+          font-weight: 300; font-style: italic; color: var(--text-sec);
+          letter-spacing: 0.01em; line-height: 1.6; margin-bottom: 24px; max-width: 580px;
+        }
+        .hero-position {
+          font-size: 15px; color: var(--text-muted); line-height: 1.75;
+          margin-bottom: 52px; max-width: 520px;
+        }
+        .hero-stats {
+          display: grid; grid-template-columns: repeat(4, auto); justify-content: start;
+          gap: 40px; margin-bottom: 52px; padding-bottom: 52px; border-bottom: 1px solid var(--border);
+        }
+        .stat-number {
+          font-family: var(--font-display); font-size: 42px; font-weight: 300;
+          letter-spacing: -0.04em; color: var(--accent); line-height: 1; margin-bottom: 6px;
+        }
+        .stat-label { font-size: 12px; color: var(--text-muted); line-height: 1.4; max-width: 115px; }
+        .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+        .hero-photo-col {
+          position: relative; display: flex; align-items: center; justify-content: center;
+          align-self: stretch; margin: -130px 0 -90px; padding: 130px 0 90px;
+          background: radial-gradient(ellipse 100% 85% at 55% 50%,
+            rgba(201,168,76,0.06) 0%, rgba(17,17,20,0.9) 45%, transparent 80%);
+        }
+        #hero-canvas { width: 100%; height: 100%; min-height: 480px; display: block; }
+
+        /* ── Achievement Cards ──────────────────────────────── */
+        .achievement-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .achievement-card {
+          position: relative; display: flex; flex-direction: column;
+          padding: 32px 28px; background: var(--surface); border: 1px solid var(--border);
+          border-radius: var(--radius-lg); text-decoration: none; color: inherit; overflow: hidden;
+          transition: border-color 0.3s, transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s;
+        }
+        .achievement-card:hover {
+          border-color: rgba(201,168,76,0.35); transform: translateY(-6px);
+          box-shadow: 0 24px 64px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.1);
+        }
+        .ach-glow {
+          position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+          width: 160px; height: 120px;
+          background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+          opacity: 0; transition: opacity 0.4s; pointer-events: none;
+        }
+        .achievement-card:hover .ach-glow { opacity: 1; }
+        .ach-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .ach-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+        .ach-badge { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(201,168,76,0.3); padding: 2px 8px; border-radius: 2px; }
+        .ach-icon { margin-bottom: 20px; }
+        .ach-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; letter-spacing: -0.01em; color: var(--text); margin-bottom: 6px; line-height: 1.2; }
+        .ach-subtitle { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 14px; text-transform: uppercase; }
+        .ach-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; flex: 1; margin-bottom: 24px; }
+        .ach-footer { margin-top: auto; }
+        .ach-cta { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); transition: gap 0.2s; }
+        .achievement-card:hover .ach-cta { gap: 10px; }
+
+        /* ── AI Toolkit ─────────────────────────────────────── */
+        .toolkit-subtitle { font-size: 16px; color: var(--text-muted); margin-top: -36px; margin-bottom: 28px; }
+        .toolkit-lead { font-size: 16px; color: var(--text-sec); line-height: 1.7; max-width: 660px; margin-bottom: 36px; }
+        .toolkit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .toolkit-card { padding: 28px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.25s, background 0.25s; }
+        .toolkit-card:hover { border-color: var(--border-hover); background: var(--surface-2); }
+        .toolkit-card-name { font-family: var(--font-display); font-size: 18px; font-weight: 400; color: var(--text); margin-bottom: 10px; }
+        .toolkit-card-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+        /* ── Narrative ──────────────────────────────────────── */
+        .narrative-text {
+          font-family: var(--font-display); font-size: clamp(19px, 2.2vw, 26px);
+          font-weight: 300; line-height: 1.75; color: var(--text-sec); letter-spacing: 0.01em;
+        }
+        .narrative-text strong { color: var(--accent); font-weight: 400; }
+
+        /* ── Contact ────────────────────────────────────────── */
+        .contact-sub { font-size: 16px; color: var(--text-muted); margin-top: -32px; margin-bottom: 40px; }
+        .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        /* ── Footer ─────────────────────────────────────────── */
+        footer { border-top: 1px solid var(--border); padding: 32px 0; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+        .footer-copy { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--text-muted); }
+        .footer-copy a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .footer-copy a:hover { color: var(--accent); }
+
+        /* ── Responsive ─────────────────────────────────────── */
+        @media (max-width: 900px) {
+          .hero-layout { grid-template-columns: 1fr; padding: 0 24px; }
+          .hero-photo-col { order: 2; align-self: auto; margin: 24px 0 0; padding: 0; background: radial-gradient(ellipse 85% 85% at 50% 50%, rgba(201,168,76,0.06) 16%, rgba(17,17,20,0.9) 52%, transparent 78%); }
+          #hero-canvas { min-height: 280px; }
+          .achievement-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+          section { padding: 72px 0; }
+          .nav-links { display: none; }
+          #nav, #nav.scrolled { padding: 16px 24px; }
+          .hero-stats { gap: 28px; }
+          .toolkit-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+          .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
+          .hero-ctas { flex-direction: column; align-items: flex-start; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          #loader-logo { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Loader ────────────────────────────────────────────────── -->
+<div id="loader">
+  <div id="loader-inner">
+    <svg id="loader-logo" width="48" height="48" viewBox="0 0 48 48" fill="none">
+      <path d="M24 4L44 38H4L24 4Z" stroke="#C9A84C" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+      <path d="M24 14L36 36H12L24 14Z" fill="rgba(201,168,76,0.15)" stroke="#C9A84C" stroke-width="0.75" stroke-linejoin="round"/>
+    </svg>
+    <div id="loader-line"><div id="loader-fill"></div></div>
+    <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; color: var(--text-muted); margin-top: 20px;">LOADING</p>
+  </div>
+</div>
+
+<!-- ── Nav ──────────────────────────────────────────────────── -->
+<nav id="nav" aria-label="Main navigation">
+    <div id="nav-progress"></div>
+    <a href="index.html" class="nav-logo">AM</a>
+    <ul class="nav-links" role="list">
+        <li><a href="#pm-projects">Projects</a></li>
+        <li><a href="#narrative">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ── Hero ─────────────────────────────────────────────────── -->
+<section id="hero" aria-label="Introduction">
+    <div class="hero-layout">
+        <div class="hero-text fade-up">
+            <h1 class="hero-name">Aurajeet<br>Mahapatra</h1>
+            <p class="hero-tagline">"I don't just solve problems. I question whether we're solving the right one."</p>
+            <p class="hero-position">
+                Strategy consultant turned product manager. I spent years figuring out what companies should build. At some point, the gap between knowing and doing became too annoying to ignore. Obsessed with users, allergic to assumptions, and have an AI tool open in another tab as you read this.
+            </p>
+            <div class="hero-stats" role="list" aria-label="Key metrics">
+                <div class="stat" role="listitem">
+                    <div class="stat-number">2,800+</div>
+                    <div class="stat-label">families impacted by a governance initiative</div>
+                </div>
+                <div class="stat" role="listitem">
+                    <div class="stat-number">38%</div>
+                    <div class="stat-label">increase in a key user segment through targeted outreach</div>
+                </div>
+                <div class="stat" role="listitem">
+                    <div class="stat-number">5/5</div>
+                    <div class="stat-label">state-level campaigns shipped — 100% success rate</div>
+                </div>
+                <div class="stat" role="listitem">
+                    <div class="stat-number">35%</div>
+                    <div class="stat-label">engagement uplift from optimised content strategy</div>
+                </div>
+            </div>
+            <div class="hero-ctas">
+                <a href="#pm-projects" class="btn btn-primary" aria-label="View PM projects">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    See My Work
+                </a>
+                <a href="resume.pdf" class="btn btn-secondary" download aria-label="Download resume PDF">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download Resume
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-photo-col">
+            <canvas id="hero-canvas"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- ── PM Projects ───────────────────────────────────────────── -->
+<section id="pm-projects" aria-labelledby="pm-heading">
+  <div class="container container--wide">
+    <span class="section-label fade-up">PM Projects</span>
+    <h2 class="section-title fade-up" id="pm-heading">Product thinking,<br>in writing.</h2>
+    <p class="section-sub fade-up">Three documents. Three different product problems. Each one is a real artefact of how I think.</p>
+
+    <div class="achievement-row">
+
+      <a href="projects/jupiter-teardown.html" class="achievement-card fade-up" target="_blank" rel="noopener noreferrer">
+        <div class="ach-glow"></div>
+        <div class="ach-top">
+          <span class="ach-tag">Teardown</span>
+          <span class="ach-badge">PDF</span>
+        </div>
+        <div class="ach-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+            <path d="M11 16.5L14.5 20L21 13" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="ach-title">Jupiter "Magic Spends"</h3>
+        <p class="ach-subtitle">Product Teardown</p>
+        <p class="ach-desc">Why users weren't investing and the micro-investment feature that fixes it.</p>
+        <div class="ach-footer">
+          <span class="ach-cta">View document <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a href="projects/rapido-prd.html" class="achievement-card fade-up" target="_blank" rel="noopener noreferrer">
+        <div class="ach-glow"></div>
+        <div class="ach-top">
+          <span class="ach-tag">Feature Spec</span>
+          <span class="ach-badge">PDF</span>
+        </div>
+        <div class="ach-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+            <path d="M11 16.5L14.5 20L21 13" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="ach-title">Rapido Ride Conversions</h3>
+        <p class="ach-subtitle">Full PRD</p>
+        <p class="ach-desc">Eliminating app switching during captain-match wait. Research, solutions, metrics.</p>
+        <div class="ach-footer">
+          <span class="ach-cta">View document <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a href="projects/amazon-prime-video.html" class="achievement-card fade-up" target="_blank" rel="noopener noreferrer">
+        <div class="ach-glow"></div>
+        <div class="ach-top">
+          <span class="ach-tag">Opportunity Brief</span>
+          <span class="ach-badge">PDF</span>
+        </div>
+        <div class="ach-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="#C9A84C" stroke-width="1" opacity="0.5"/>
+            <path d="M11 16.5L14.5 20L21 13" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="ach-title">Amazon Prime Video</h3>
+        <p class="ach-subtitle">Paradox of Choice</p>
+        <p class="ach-desc">80% of users can't pick what to watch. Survey-backed research and four RICE-scored solutions.</p>
+        <div class="ach-footer">
+          <span class="ach-cta">View document <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── AI Toolkit ─────────────────────────────────────────────── -->
+<section id="toolkit" aria-labelledby="toolkit-heading">
+    <div class="container">
+        <h2 class="section-title fade-up" id="toolkit-heading">AI fluency</h2>
+        <p class="toolkit-subtitle fade-up">How I actually work with AI</p>
+        <p class="toolkit-lead fade-up">
+            Most people have added AI to their toolkit. I've rebuilt my workflow around it. I don't use it to generate text and call it a day. I use it to prototype interfaces, scrape and analyse datasets, build dashboards, design experiments, write SQL, and ship things that would have taken a team a week. This portfolio is one example. The habit runs through everything I do.
+        </p>
+        <div class="toolkit-grid">
+            <div class="toolkit-card fade-up">
+                <div class="toolkit-card-name">Building &amp; prototyping</div>
+                <div class="toolkit-card-desc">From idea to working product: websites, interfaces, and data tools without waiting for a sprint cycle to begin.</div>
+            </div>
+            <div class="toolkit-card fade-up">
+                <div class="toolkit-card-name">Data &amp; insight</div>
+                <div class="toolkit-card-desc">Scraping, cleaning, and analysing large datasets while building SQL models. What used to take an analyst a week now fits in an afternoon.</div>
+            </div>
+            <div class="toolkit-card fade-up">
+                <div class="toolkit-card-name">Experiment design</div>
+                <div class="toolkit-card-desc">Structuring A/B tests, stress-testing assumptions, and surfacing edge cases before they become post-launch problems.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Narrative ─────────────────────────────────────────────── -->
+<section id="narrative" aria-labelledby="narrative-heading">
+    <div class="container">
+        <span class="section-label fade-up" id="narrative-heading">Background</span>
+        <div class="accent-bar fade-up"></div>
+        <p class="narrative-text fade-up">
+            Before I wanted to build products, I was already building them.<br><br>
+            For two years I worked across 4 states and 5 high-profile projects where the deadline was a fixed date and the result was the only metric that mattered. I owned complete campaign lifecycles end to end. I built real-time decision intelligence portals that field teams and senior leadership used to redirect resources, shape messaging, and make ground-level calls as conditions changed. I designed candidate evaluation frameworks and personalisation systems that made communication land differently depending on who was reading it.<br><br>
+            Then I wanted to know what it felt like when the business itself was mine. At HEBE I took over a B2B essential oil manufacturing and trading business end to end. Built inventory management, client management, order tracking, and supplier coordination portals from scratch. Identified product-market fit, rebuilt the commercial strategy around it, and grew revenue 31% in under a year.
+        </p>
+        <div class="fade-up" style="margin-top: 32px;">
+            <a href="experience.html" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                View Full Experience
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ── Contact ───────────────────────────────────────────────── -->
+<section id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+        <span class="section-label fade-up">Contact</span>
+        <h2 class="section-title fade-up" id="contact-heading">Let's connect.</h2>
+        <p class="contact-sub fade-up">Open to product roles. Always happy to have a conversation first.</p>
+        <div class="contact-links fade-up">
+            <a href="mailto:aurajeet@example.com" class="btn btn-primary" aria-label="Send email">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                Email Me
+            </a>
+            <a href="https://linkedin.com/in/aurajeet" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="View LinkedIn profile (opens in new tab)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+            </a>
+            <a href="resume.pdf" class="btn btn-secondary" download aria-label="Download resume PDF">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download Resume
+            </a>
+            <a href="tel:+918550964470" class="btn btn-secondary" aria-label="Call phone number">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
+                +91 85509 64470
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <span class="footer-copy">Aurajeet Mahapatra &mdash; 2026</span>
+            <span class="footer-copy">Built with <a href="https://claude.ai/code" target="_blank" rel="noopener noreferrer">Claude Code</a></span>
+        </div>
+    </div>
+</footer>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(3.5, 2.8, 5);
+  camera.lookAt(0, 0, 0);
+
+  const phoneMat = new THREE.MeshStandardMaterial({ color: 0x111114, metalness: 0.9, roughness: 0.15 });
+  const phone = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.4, 0.12), phoneMat);
+  const screenMat = new THREE.MeshStandardMaterial({ color: 0x0A0A0B, metalness: 0.3, roughness: 0.5, emissive: 0x1a1408, emissiveIntensity: 0.4 });
+  const screen = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.0, 0.01), screenMat);
+  screen.position.z = 0.07;
+  const accentMat = new THREE.MeshStandardMaterial({ color: 0xC9A84C, emissive: 0xC9A84C, emissiveIntensity: 0.6 });
+  const a1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.02, 0.02), accentMat);
+  a1.position.set(0, 0.4, 0.08);
+  const a2 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.02, 0.02), accentMat);
+  a2.position.set(-0.15, 0.1, 0.08);
+  const a3 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.02, 0.02), accentMat);
+  a3.position.set(0.075, -0.2, 0.08);
+  const group = new THREE.Group();
+  group.add(phone, screen, a1, a2, a3);
+  const card2 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.4, 0.1), new THREE.MeshStandardMaterial({ color: 0x1A1A1E, metalness: 0.7, roughness: 0.3 }));
+  card2.position.set(0.3, -0.2, -0.3); card2.rotation.z = 0.12;
+  const card3 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.4, 0.1), new THREE.MeshStandardMaterial({ color: 0x141418, metalness: 0.7, roughness: 0.3 }));
+  card3.position.set(-0.25, 0.15, -0.55); card3.rotation.z = -0.08;
+  group.add(card2, card3);
+  group.rotation.x = 0.3; group.rotation.y = -0.55;
+  scene.add(group);
+  const ambient = new THREE.AmbientLight(0xffffff, 0.3);
+  const goldLight = new THREE.PointLight(0xC9A84C, 2.5, 8);
+  goldLight.position.set(2, 2, 3);
+  const rimLight = new THREE.DirectionalLight(0x8080ff, 0.4);
+  rimLight.position.set(-3, 1, -1);
+  scene.add(ambient, goldLight, rimLight);
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  let tRX = 0, tRY = 0, cRX = 0, cRY = 0;
+  document.addEventListener('mousemove', e => {
+    tRX = (e.clientY / window.innerHeight - 0.5) * 0.25;
+    tRY = (e.clientX / window.innerWidth - 0.5) * 0.4;
+  });
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.008;
+    group.position.y = Math.sin(t) * 0.08;
+    cRX += (tRX - cRX) * 0.04; cRY += (tRY - cRY) * 0.04;
+    group.rotation.x = 0.3 + cRX; group.rotation.y = -0.55 + cRY;
+    goldLight.intensity = 2.5 + Math.sin(t * 1.3) * 0.4;
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+  // Nav + progress
+  const nav = document.getElementById('nav');
+  const navProg = document.getElementById('nav-progress');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+    navProg.style.width = pct + '%';
+  }, { passive: true });
+
+  // Loader
+  const loaderFill = document.getElementById('loader-fill');
+  let loadPct = 0;
+  const loadInt = setInterval(() => {
+    loadPct += Math.random() * 18;
+    if (loadPct >= 100) { loadPct = 100; clearInterval(loadInt); }
+    loaderFill.style.width = loadPct + '%';
+  }, 80);
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('hidden'), 400);
+  });
+
+  // Cursor
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+
+  // GSAP
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.utils.toArray('.fade-up').forEach((el, i) => {
+    gsap.fromTo(el, { y: 36, opacity: 0 }, {
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+      y: 0, opacity: 1, duration: 0.85, delay: (i % 4) * 0.07, ease: 'power3.out'
+    });
+  });
+
+  gsap.fromTo('.achievement-card', { y: 48, opacity: 0 }, {
+    scrollTrigger: { trigger: '.achievement-row', start: 'top 80%' },
+    y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out'
+  });
+
+  document.querySelectorAll('.stat-number').forEach(el => {
+    const raw = el.textContent.trim();
+    if (raw.includes('/')) return;
+    const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+    const suffix = raw.replace(/[0-9.,]/g, '').trim();
+    const prefix = raw.match(/^\D+/) ? raw.match(/^\D+/)[0] : '';
+    if (isNaN(num)) return;
+    ScrollTrigger.create({
+      trigger: el, start: 'top 85%', once: true,
+      onEnter: () => {
+        gsap.to({ val: 0 }, {
+          val: num, duration: 1.6, ease: 'power2.out',
+          onUpdate: function() {
+            el.textContent = prefix + Math.round(this.targets()[0].val).toLocaleString() + suffix;
+          }
+        });
+      }
+    });
+  });
+
+  gsap.utils.toArray('.section-label').forEach(el => {
+    gsap.fromTo(el, { x: -20, opacity: 0 }, {
+      scrollTrigger: { trigger: el, start: 'top 90%' },
+      x: 0, opacity: 1, duration: 0.6, ease: 'power2.out'
+    });
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    ScrollTrigger.getAll().forEach(t => t.kill());
+    gsap.utils.toArray('.fade-up').forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+  }
+</script>
+
+</body>
+</html>

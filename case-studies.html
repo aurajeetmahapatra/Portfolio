@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Work — Aurajeet Mahapatra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+          --bg:              #0A0A0B;
+          --surface:         #111114;
+          --surface-2:       #18181C;
+          --border:          rgba(255,255,255,0.07);
+          --border-hover:    rgba(255,255,255,0.15);
+          --text:            #F2F0EB;
+          --text-sec:        #A8A49D;
+          --text-muted:      #5C5955;
+          --accent:          #C9A84C;
+          --accent-dim:      rgba(201,168,76,0.12);
+          --font-display:    'Cormorant Garamond', serif;
+          --font-body:       'DM Sans', sans-serif;
+          --font-mono:       'JetBrains Mono', monospace;
+          --radius:          6px;
+          --radius-lg:       12px;
+          --max-w:           800px;
+          --max-w-wide:      1100px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; cursor: none !important; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+        a { color: inherit; }
+
+        body::before {
+          content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.035;
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+          background-size: 200px 200px;
+        }
+
+        #cursor { position: fixed; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 99999; transform: translate(-50%,-50%); }
+        #cursor-ring { position: fixed; width: 32px; height: 32px; border: 1px solid rgba(201,168,76,0.4); border-radius: 50%; pointer-events: none; z-index: 99998; transform: translate(-50%,-50%); transition: width 0.35s cubic-bezier(0.16,1,0.3,1), height 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.2s; }
+        body:has(a:hover) #cursor-ring { width: 48px; height: 48px; opacity: 0.6; }
+
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 2px; }
+        ::selection { background: var(--accent-dim); color: var(--accent); }
+
+        .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+        .container--wide { max-width: var(--max-w-wide); }
+
+        /* ── Nav ────────────────────────────────────────────── */
+        #nav {
+          position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+          display: flex; justify-content: space-between; align-items: center;
+          padding: 20px 40px; background: rgba(10,10,11,0.85);
+          backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+          border-bottom: 1px solid var(--border);
+        }
+        .nav-logo { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; color: var(--accent); text-decoration: none; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ── Back link ──────────────────────────────────────── */
+        .back-link {
+          font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
+          text-transform: uppercase; color: var(--text-muted); text-decoration: none;
+          display: inline-flex; align-items: center; gap: 6px;
+          transition: color 0.2s, gap 0.2s; margin-bottom: 40px;
+        }
+        .back-link:hover { color: var(--accent); gap: 10px; }
+        .back-link svg { transition: transform 0.2s; }
+        .back-link:hover svg { transform: translateX(-2px); }
+
+        /* ── Page header ────────────────────────────────────── */
+        .page-header { padding: 130px 0 80px; border-bottom: 1px solid var(--border); }
+        .page-eyebrow { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+        .page-title { font-family: var(--font-display); font-size: clamp(36px, 6vw, 64px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; color: var(--text); }
+        .page-context { font-size: clamp(15px, 1.6vw, 17px); color: var(--text-muted); max-width: 620px; line-height: 1.65; }
+        .page-meta { display: flex; gap: 32px; margin-top: 36px; flex-wrap: wrap; }
+        .page-meta-item { display: flex; flex-direction: column; gap: 4px; }
+        .page-meta-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+        .page-meta-value { font-size: 15px; color: var(--text); }
+
+        /* ── Case Studies ───────────────────────────────────── */
+        .case-studies-wrap { padding: 80px 0; }
+        .case-grid {
+          display: grid; gap: 1px;
+          background: var(--border);
+          border: 1px solid var(--border);
+          border-radius: var(--radius-lg); overflow: hidden;
+        }
+        .case-study {
+          background: var(--surface); padding: 44px;
+          transition: background 0.25s;
+        }
+        .case-study:hover { background: var(--surface-2); }
+        .case-study:target { outline: 1px solid rgba(201,168,76,0.4); outline-offset: -1px; }
+
+        .cs-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 36px; }
+        .cs-tag {
+          display: inline-block; font-family: var(--font-mono); font-size: 10px;
+          letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+          background: var(--accent-dim); border: 1px solid rgba(201,168,76,0.2);
+          padding: 3px 9px; border-radius: 3px; margin-bottom: 12px;
+        }
+        .cs-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--text); letter-spacing: -0.01em; }
+        .cs-kpi { text-align: right; }
+        .cs-kpi-number { font-family: var(--font-display); font-size: 40px; font-weight: 300; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
+        .cs-kpi-label { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.06em; }
+
+        .cs-body { display: grid; gap: 0; }
+        .cs-row { display: grid; grid-template-columns: 108px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+        .cs-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .cs-row-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); padding-top: 3px; }
+        .cs-row-content { font-size: 15px; color: var(--text-sec); line-height: 1.65; }
+        .cs-row--takeaway { background: var(--accent-dim); border-radius: var(--radius); padding: 18px 20px; margin-top: 8px; border-bottom: none; border: 1px solid rgba(201,168,76,0.15); }
+        .cs-row--takeaway .cs-row-label { color: var(--accent); }
+        .cs-row--takeaway .cs-row-content { color: var(--text); }
+
+        /* ── Footer ─────────────────────────────────────────── */
+        footer { border-top: 1px solid var(--border); padding: 32px 0; }
+        .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+        .footer-copy { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--text-muted); }
+        .footer-copy a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .footer-copy a:hover { color: var(--accent); }
+
+        @media (max-width: 768px) {
+          .nav-links { display: none; }
+          #nav { padding: 16px 24px; }
+          .cs-header { flex-direction: column; gap: 12px; }
+          .cs-kpi { text-align: left; }
+          .cs-row { grid-template-columns: 1fr; gap: 4px; }
+          .cs-row-label { padding-top: 0; }
+          .case-study { padding: 28px 20px; }
+          .page-header { padding: 110px 0 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Nav ──────────────────────────────────────────────────── -->
+<nav id="nav" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">AM</a>
+    <ul class="nav-links" role="list">
+        <li><a href="index.html#pm-projects">Projects</a></li>
+        <li><a href="index.html#narrative">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ── Page Header ──────────────────────────────────────────── -->
+<header class="page-header">
+    <div class="container">
+        <a href="index.html" class="back-link" aria-label="Back to home">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back to home
+        </a>
+        <span class="page-eyebrow">Campaign Work</span>
+        <h1 class="page-title">Nation with NaMo<br>— 2019 to 2024</h1>
+        <p class="page-context">
+            Five consecutive electoral campaigns. No PM title. No product roadmap. Just high-stakes operations, real users, and outcomes that mattered. Here's how I think about that work through a product lens.
+        </p>
+        <div class="page-meta" role="list" aria-label="Work context">
+            <div class="page-meta-item" role="listitem">
+                <span class="page-meta-label">Organisation</span>
+                <span class="page-meta-value">Nation with NaMo</span>
+            </div>
+            <div class="page-meta-item" role="listitem">
+                <span class="page-meta-label">Period</span>
+                <span class="page-meta-value">2019 – 2024</span>
+            </div>
+            <div class="page-meta-item" role="listitem">
+                <span class="page-meta-label">Campaigns</span>
+                <span class="page-meta-value">5 consecutive, 100% success rate</span>
+            </div>
+            <div class="page-meta-item" role="listitem">
+                <span class="page-meta-label">Role</span>
+                <span class="page-meta-value">Data &amp; Digital Operations</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ── Case Studies ──────────────────────────────────────────── -->
+<main class="case-studies-wrap">
+    <div class="container container--wide">
+        <div class="case-grid" role="list">
+
+            <article class="case-study fade-up" id="cs1" role="listitem" aria-labelledby="cs1-title">
+                <div class="cs-header">
+                    <div>
+                        <span class="cs-tag">Data Product</span>
+                        <h2 class="cs-title" id="cs1-title">Electoral Analytics Dashboard</h2>
+                    </div>
+                    <div class="cs-kpi" aria-label="Key result: 65,000+ booths mapped">
+                        <div class="cs-kpi-number">65K+</div>
+                        <div class="cs-kpi-label">booths mapped</div>
+                    </div>
+                </div>
+                <div class="cs-body">
+                    <div class="cs-row"><span class="cs-row-label">Context</span><span class="cs-row-content">Large-scale electoral operations across multiple constituencies with no unified data layer. Field teams made allocation decisions on intuition, not evidence.</span></div>
+                    <div class="cs-row"><span class="cs-row-label">Problem</span><span class="cs-row-content">Decision-making latency was killing resource efficiency. Senior leadership lacked a real-time view to redirect effort where it mattered most.</span></div>
+                    <div class="cs-row"><span class="cs-row-label">What I did</span><span class="cs-row-content">Integrated historical voting data, sentiment tracking, and survey responses to categorize 65,000+ booths by priority tier. Built the dashboard layer for two distinct user types: field operatives (action-oriented, narrow view) and senior leadership (overview + drill-down).</span></div>
+                    <div class="cs-row"><span class="cs-row-label">Outcome</span><span class="cs-row-content">25% improvement in resource allocation efficiency. Real-time visibility replaced gut-feel decisions across the war room.</span></div>
+                    <div class="cs-row cs-row--takeaway"><span class="cs-row-label">PM Takeaway</span><span class="cs-row-content">Two distinct user types, one underlying dataset, divergent needs. The insight was that field operatives needed narrow, actionable views — not the same dashboard as leadership. Same data, different products.</span></div>
+                </div>
+            </article>
+
+            <article class="case-study fade-up" id="cs2" role="listitem" aria-labelledby="cs2-title">
+                <div class="cs-header">
+                    <div>
+                        <span class="cs-tag">Internal Tooling</span>
+                        <h2 class="cs-title" id="cs2-title">Campaign Performance Tracker</h2>
+                    </div>
+                    <div class="cs-kpi" aria-label="Key result: 100+ officials monitored">
+                        <div class="cs-kpi-number">100+</div>
+                        <div class="cs-kpi-label">MLAs &amp; MPs tracked</div>
+                    </div>
+                </div>
+                <div class="cs-body">
+                    <div class="cs-row"><span class="cs-row-label">Context</span><span class="cs-row-content">Digital operations running across 100+ elected officials. No centralized view of who was publishing, at what frequency, or whether output aligned with campaign strategy.</span></div>
+                    <div class="cs-row"><span class="cs-row-label">Problem</span><span class="cs-row-content">The war room had no accountability loop. Poor performers weren't flagged. Good performers weren't amplified. The feedback cycle was broken at scale.</span></div>
+                    <div class="cs-row"><span class="cs-row-label">What I did</span><span class="cs-row-content">Built a centralized tracker aggregating digital output metrics — post frequency, engagement rates, content alignment — across all monitored accounts. Designed a flag-and-review workflow so the war room could act, not just observe.</span></div>
+                    <div class="cs-row"><span class="cs-row-label">Outcome</span><span class="cs-row-content">Closed the accountability loop. The war room could identify outliers in real time and course-correct before the news cycle moved on.</span></div>
+                    <div class="cs-row cs-row--takeaway"><span class="cs-row-label">PM Takeaway</span><span class="cs-row-content">Internal tooling is still a product problem. The user is the war room team. The job-to-be-done is accountability, not data visibility. The breakthrough was designing the workflow around the flag-and-review action — not the dashboard view.</span></div>
+                </div>
+            </article>
+
+            <article class="case-study fade-up" id="cs3" role="listitem" aria-labelledby="cs3-title">
+                <div class="cs-header">
+                    <div>
+                        <span class="cs-tag">Full Product Cycle</span>
+                        <h2 class="cs-title" id="cs3-title">Pink Booth Initiative</h2>
+                    </div>
+                    <div class="cs-kpi" aria-label="Key result: 38% increase in female voter turnout">
+                        <div class="cs-kpi-number">+38%</div>
+                        <div class="cs-kpi-label">female voter turnout</div>
+                    </div>
+                </div>
+                <div class="cs-body">
+                    <div class="cs-row"><span class="cs-row-label">Context</span><span class="cs-row-content">Female voter participation was consistently below target across a defined constituency set. The working assumption was motivation — that women weren't engaged. The data disagreed.</span></div>
+                    <div class="cs-row"><span class="cs-row-label">Problem</span><span class="cs-row-content">After analyzing participation data, the real barrier wasn't motivation — it was safety. Women weren't showing up because polling environments felt unsafe, not because they didn't want to vote.</span></div>
+                    <div class="cs-row"><span class="cs-row-label">What I did</span><span class="cs-row-content">Designed a targeted intervention: 1,296 designated booths staffed and structured specifically to address the safety barrier. Shipped the intervention. Measured the result.</span></div>
+                    <div class="cs-row"><span class="cs-row-label">Outcome</span><span class="cs-row-content">38% increase in female voter turnout. The right intervention for the right insight.</span></div>
+                    <div class="cs-row cs-row--takeaway"><span class="cs-row-label">PM Takeaway</span><span class="cs-row-content">This is a full product cycle: user research surfaced a wrong assumption, reframing the problem unlocked the solution, the intervention shipped, the metric moved. The most PM-native work I've done.</span></div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</main>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <a href="index.html" class="footer-copy" style="text-decoration:none;">← Back to Aurajeet Mahapatra</a>
+            <span class="footer-copy">Built with <a href="https://claude.ai/code" target="_blank" rel="noopener noreferrer">Claude Code</a></span>
+        </div>
+    </div>
+</footer>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.fade-up').forEach((el, i) => {
+    gsap.fromTo(el, { y: 36, opacity: 0 }, {
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+      y: 0, opacity: 1, duration: 0.85, delay: (i % 3) * 0.1, ease: 'power3.out'
+    });
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    ScrollTrigger.getAll().forEach(t => t.kill());
+    gsap.utils.toArray('.fade-up').forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+  }
+
+  if (window.location.hash) {
+    setTimeout(() => {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        const navH = document.getElementById('nav').offsetHeight;
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - navH - 24, behavior: 'smooth' });
+      }
+    }, 100);
+  }
+</script>
+
+</body>
+</html>
