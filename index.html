@@ -190,13 +190,22 @@
           color: var(--text); margin-bottom: 32px;
         }
         .hero-tagline {
-          font-family: var(--font-display); font-size: clamp(16px, 1.8vw, 20px);
-          font-weight: 300; font-style: italic; color: var(--text-sec);
-          letter-spacing: 0.01em; line-height: 1.6; margin-bottom: 24px; max-width: 580px;
+          font-family: var(--font-display); font-size: clamp(28px, 3.8vw, 52px);
+          font-weight: 600; font-style: normal; color: var(--text);
+          letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 52px; max-width: 640px;
         }
-        .hero-position {
-          font-size: 15px; color: var(--text-muted); line-height: 1.75;
-          margin-bottom: 52px; max-width: 520px;
+        .hero-tagline .strike {
+          color: var(--text-muted);
+          text-decoration: line-through;
+          text-decoration-color: var(--text-muted);
+        }
+        .hero-tagline .punchline {
+          color: var(--accent);
+          font-weight: 600;
+        }
+        .hero-stats-label {
+          font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+          text-transform: uppercase; color: var(--text-muted); margin-bottom: 20px;
         }
         .hero-stats {
           display: grid; grid-template-columns: repeat(4, auto); justify-content: start;
@@ -214,7 +223,23 @@
           background: radial-gradient(ellipse 100% 85% at 55% 50%,
             rgba(201,168,76,0.06) 0%, rgba(17,17,20,0.9) 45%, transparent 80%);
         }
-        #hero-canvas { width: 100%; height: 100%; min-height: 480px; display: block; }
+        #hero-photo {
+          display: block; width: 100%; max-width: 420px; height: auto;
+          object-fit: contain; object-position: bottom;
+          filter: contrast(1.05);
+          mask-image: linear-gradient(to right, transparent 0%, black 25%),
+                      linear-gradient(to top, transparent 0%, black 40%);
+          mask-composite: intersect;
+          -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%),
+                              linear-gradient(to top, transparent 0%, black 40%);
+          -webkit-mask-composite: source-in;
+          opacity: 0;
+          transform: translateY(20px);
+          animation: photoReveal 1.4s ease-out 0.1s forwards;
+        }
+        @keyframes photoReveal {
+          to { opacity: 1; transform: translateY(0px); }
+        }
 
         /* ── Achievement Cards ──────────────────────────────── */
         .achievement-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -247,13 +272,53 @@
         .achievement-card:hover .ach-cta { gap: 10px; }
 
         /* ── AI Toolkit ─────────────────────────────────────── */
-        .toolkit-subtitle { font-size: 16px; color: var(--text-muted); margin-top: -36px; margin-bottom: 28px; }
-        .toolkit-lead { font-size: 16px; color: var(--text-sec); line-height: 1.7; max-width: 660px; margin-bottom: 36px; }
-        .toolkit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .toolkit-card { padding: 28px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: border-color 0.25s, background 0.25s; }
-        .toolkit-card:hover { border-color: var(--border-hover); background: var(--surface-2); }
-        .toolkit-card-name { font-family: var(--font-display); font-size: 18px; font-weight: 400; color: var(--text); margin-bottom: 10px; }
-        .toolkit-card-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+        .toolkit-subtitle { font-size: clamp(15px, 1.7vw, 18px); color: var(--text-sec); line-height: 1.65; max-width: 600px; margin-top: -36px; margin-bottom: 64px; }
+
+        /* ── Tool logo row ──────────────────────────────────── */
+        .tool-row { display: flex; justify-content: center; align-items: flex-end; gap: 64px; flex-wrap: wrap; }
+        .tool-item { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .tool-logo-wrap { transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), filter 0.3s ease; }
+        .tool-item:hover .tool-logo-wrap { transform: translateY(-4px); filter: brightness(1.18); }
+        .tool-logo { display: block; width: 88px; }
+        .tool-label {
+          font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
+          text-transform: uppercase; color: var(--text-muted); text-align: center;
+          transition: color 0.3s;
+        }
+        .tool-item:hover .tool-label { color: var(--text-sec); }
+
+        /* OpenClaw — robot wobble + arm sway */
+        @keyframes robot-wobble {
+          0%,100% { transform: rotate(0deg) translateY(0); }
+          15%     { transform: rotate(-3.5deg) translateY(0); }
+          30%     { transform: rotate(3.5deg) translateY(0); }
+          45%     { transform: rotate(-2deg) translateY(0); }
+          72%     { transform: rotate(0deg) translateY(-5px); }
+          82%     { transform: rotate(-1deg) translateY(-8px); }
+          90%     { transform: rotate(1deg) translateY(-3px); }
+        }
+        .robot-idle { animation: robot-wobble 3.5s ease-in-out infinite; }
+        @keyframes arm-l-sway { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-20deg)} }
+        @keyframes arm-r-sway { 0%,100%{transform:rotate(0deg)} 50%{transform:rotate(20deg)} }
+        .arm-l { transform-box: fill-box; transform-origin: 50% 0%; animation: arm-l-sway 2.5s ease-in-out infinite; }
+        .arm-r { transform-box: fill-box; transform-origin: 50% 0%; animation: arm-r-sway 2.5s ease-in-out infinite 0.4s; }
+
+        /* Claude Cowork — bolt pulse + sequential dot glow */
+        @keyframes bolt-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+        .bolt-group { transform-box: fill-box; transform-origin: center; animation: bolt-pulse 2.5s ease-in-out infinite; }
+        @keyframes dot-glow { 0%,35%,100%{opacity:0.35} 17%{opacity:1; filter:drop-shadow(0 0 3px rgba(255,112,67,0.8))} }
+        .dot-1{animation:dot-glow 3s ease-in-out infinite 0s}
+        .dot-2{animation:dot-glow 3s ease-in-out infinite 0.45s}
+        .dot-3{animation:dot-glow 3s ease-in-out infinite 0.9s}
+        .dot-4{animation:dot-glow 3s ease-in-out infinite 1.35s}
+        .dot-5{animation:dot-glow 3s ease-in-out infinite 1.8s}
+
+        /* Claude Code — coral glow pulse */
+        @keyframes claude-glow {
+          0%,100% { filter: drop-shadow(0 0 0px rgba(204,120,92,0)); }
+          50%      { filter: drop-shadow(0 0 16px rgba(204,120,92,0.6)); }
+        }
+        .tool-anim-think { animation: claude-glow 3s ease-in-out infinite; }
 
         /* ── Narrative ──────────────────────────────────────── */
         .narrative-text {
@@ -277,7 +342,7 @@
         @media (max-width: 900px) {
           .hero-layout { grid-template-columns: 1fr; padding: 0 24px; }
           .hero-photo-col { order: 2; align-self: auto; margin: 24px 0 0; padding: 0; background: radial-gradient(ellipse 85% 85% at 50% 50%, rgba(201,168,76,0.06) 16%, rgba(17,17,20,0.9) 52%, transparent 78%); }
-          #hero-canvas { min-height: 280px; }
+          #hero-photo { max-width: 320px; }
           .achievement-row { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
@@ -285,7 +350,7 @@
           .nav-links { display: none; }
           #nav, #nav.scrolled { padding: 16px 24px; }
           .hero-stats { gap: 28px; }
-          .toolkit-grid { grid-template-columns: 1fr; }
+          .tool-row { gap: 40px; }
         }
         @media (max-width: 480px) {
           .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
@@ -293,6 +358,24 @@
         }
         @media (prefers-reduced-motion: reduce) {
           #loader-logo { animation: none; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+          @keyframes bob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+          }
+          @keyframes flash {
+            0%, 85%, 100% { filter: brightness(1); }
+            90% { filter: brightness(1.35); }
+          }
+          @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+          .anim-bob { animation: bob 3s ease-in-out infinite; }
+          .anim-flash-wrap { animation: flash 4s ease-in-out infinite; }
+          .anim-spin { animation: spin-slow 12s linear infinite; }
         }
     </style>
 </head>
@@ -326,26 +409,29 @@
     <div class="hero-layout">
         <div class="hero-text fade-up">
             <h1 class="hero-name">Aurajeet<br>Mahapatra</h1>
-            <p class="hero-tagline">"I don't just solve problems. I question whether we're solving the right one."</p>
-            <p class="hero-position">
-                Strategy consultant turned product manager. I spent years figuring out what companies should build. At some point, the gap between knowing and doing became too annoying to ignore. Obsessed with users, allergic to assumptions, and have an AI tool open in another tab as you read this.
+            <p class="hero-tagline">
+                I turn "wouldn't it be cool if"<br>
+                into things that actually ship.<br>
+                <del class="strike">Eventually.</del><br>
+                <span class="punchline">On time.</span>
             </p>
+            <p class="hero-stats-label" aria-hidden="true">Impact Snapshot</p>
             <div class="hero-stats" role="list" aria-label="Key metrics">
                 <div class="stat" role="listitem">
-                    <div class="stat-number">2,800+</div>
-                    <div class="stat-label">families impacted by a governance initiative</div>
-                </div>
-                <div class="stat" role="listitem">
-                    <div class="stat-number">38%</div>
-                    <div class="stat-label">increase in a key user segment through targeted outreach</div>
+                    <div class="stat-number">1.2M+</div>
+                    <div class="stat-label">user signups driven</div>
                 </div>
                 <div class="stat" role="listitem">
                     <div class="stat-number">5/5</div>
-                    <div class="stat-label">state-level campaigns shipped — 100% success rate</div>
+                    <div class="stat-label">state-level campaigns, 100% success rate</div>
                 </div>
                 <div class="stat" role="listitem">
                     <div class="stat-number">35%</div>
-                    <div class="stat-label">engagement uplift from optimised content strategy</div>
+                    <div class="stat-label">engagement uplift via A/B testing</div>
+                </div>
+                <div class="stat" role="listitem">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">faster decisions via an internal data tool</div>
                 </div>
             </div>
             <div class="hero-ctas">
@@ -353,15 +439,15 @@
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     See My Work
                 </a>
-                <a href="resume.pdf" class="btn btn-secondary" download aria-label="Download resume PDF">
+                <a href="https://drive.google.com/file/d/1P7IfT0poNcyjc_2W8cPUuEtohOxsiYtI/view?usp=sharing" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="View resume (opens in new tab)">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download Resume
+                    View Resume
                 </a>
             </div>
         </div>
 
         <div class="hero-photo-col">
-            <canvas id="hero-canvas"></canvas>
+            <img id="hero-photo" src="assets/images/aurajeet.png" alt="Aurajeet Mahapatra" width="420" height="560" loading="eager">
         </div>
     </div>
 </section>
@@ -436,6 +522,12 @@
       </a>
 
     </div>
+    <div class="fade-up" style="margin-top: 48px; display: flex; justify-content: center;">
+      <a href="all-projects.html" class="btn btn-secondary" aria-label="View all projects">
+        View All Projects
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -443,23 +535,34 @@
 <section id="toolkit" aria-labelledby="toolkit-heading">
     <div class="container">
         <h2 class="section-title fade-up" id="toolkit-heading">AI fluency</h2>
-        <p class="toolkit-subtitle fade-up">How I actually work with AI</p>
-        <p class="toolkit-lead fade-up">
-            Most people have added AI to their toolkit. I've rebuilt my workflow around it. I don't use it to generate text and call it a day. I use it to prototype interfaces, scrape and analyse datasets, build dashboards, design experiments, write SQL, and ship things that would have taken a team a week. This portfolio is one example. The habit runs through everything I do.
-        </p>
-        <div class="toolkit-grid">
-            <div class="toolkit-card fade-up">
-                <div class="toolkit-card-name">Building &amp; prototyping</div>
-                <div class="toolkit-card-desc">From idea to working product: websites, interfaces, and data tools without waiting for a sprint cycle to begin.</div>
+        <p class="toolkit-subtitle fade-up">I rebuilt my workflow around AI, using it to prototype, analyse data, write SQL, and ship in hours what used to take a team a week.</p>
+
+        <div class="tool-row fade-up" role="list" aria-label="AI tools used">
+
+            <!-- OpenClaw -->
+            <div class="tool-item" role="listitem">
+                <div class="tool-logo-wrap">
+                    <img src="assets/images/openclaw.png" class="tool-logo anim-bob" alt="OpenClaw" width="88" height="88">
+                </div>
+                <span class="tool-label">OpenClaw</span>
             </div>
-            <div class="toolkit-card fade-up">
-                <div class="toolkit-card-name">Data &amp; insight</div>
-                <div class="toolkit-card-desc">Scraping, cleaning, and analysing large datasets while building SQL models. What used to take an analyst a week now fits in an afternoon.</div>
+
+            <!-- Claude Cowork -->
+            <div class="tool-item" role="listitem">
+                <div class="tool-logo-wrap anim-flash-wrap">
+                    <img src="assets/images/claude_cowork_logo-scaled.png" class="tool-logo" alt="Claude Cowork" width="88" height="88">
+                </div>
+                <span class="tool-label">Claude Cowork</span>
             </div>
-            <div class="toolkit-card fade-up">
-                <div class="toolkit-card-name">Experiment design</div>
-                <div class="toolkit-card-desc">Structuring A/B tests, stress-testing assumptions, and surfacing edge cases before they become post-launch problems.</div>
+
+            <!-- Claude Code -->
+            <div class="tool-item" role="listitem">
+                <div class="tool-logo-wrap">
+                    <img src="assets/images/whNFhZncH2NES33Yt_claude.svg" class="tool-logo anim-spin" alt="Claude Code" width="88" height="88">
+                </div>
+                <span class="tool-label">Claude Code</span>
             </div>
+
         </div>
     </div>
 </section>
@@ -470,9 +573,7 @@
         <span class="section-label fade-up" id="narrative-heading">Background</span>
         <div class="accent-bar fade-up"></div>
         <p class="narrative-text fade-up">
-            Before I wanted to build products, I was already building them.<br><br>
-            For two years I worked across 4 states and 5 high-profile projects where the deadline was a fixed date and the result was the only metric that mattered. I owned complete campaign lifecycles end to end. I built real-time decision intelligence portals that field teams and senior leadership used to redirect resources, shape messaging, and make ground-level calls as conditions changed. I designed candidate evaluation frameworks and personalisation systems that made communication land differently depending on who was reading it.<br><br>
-            Then I wanted to know what it felt like when the business itself was mine. At HEBE I took over a B2B essential oil manufacturing and trading business end to end. Built inventory management, client management, order tracking, and supplier coordination portals from scratch. Identified product-market fit, rebuilt the commercial strategy around it, and grew revenue 31% in under a year.
+            I've operated in some of the most high-stakes environments imaginable, from running multi-state electoral campaigns across millions of voter touchpoints to scaling a family business 31% YoY. The problems were never straightforward, and neither were the solutions. Nobody handed me a manual.
         </p>
         <div class="fade-up" style="margin-top: 32px;">
             <a href="experience.html" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
@@ -490,17 +591,17 @@
         <h2 class="section-title fade-up" id="contact-heading">Let's connect.</h2>
         <p class="contact-sub fade-up">Open to product roles. Always happy to have a conversation first.</p>
         <div class="contact-links fade-up">
-            <a href="mailto:aurajeet@example.com" class="btn btn-primary" aria-label="Send email">
+            <a href="mailto:aurajeetm@gmail.com" class="btn btn-primary" aria-label="Send email">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 Email Me
             </a>
-            <a href="https://linkedin.com/in/aurajeet" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="View LinkedIn profile (opens in new tab)">
+            <a href="https://www.linkedin.com/in/aurajeet-mahapatra/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="View LinkedIn profile (opens in new tab)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                 LinkedIn
             </a>
-            <a href="resume.pdf" class="btn btn-secondary" download aria-label="Download resume PDF">
+            <a href="https://drive.google.com/file/d/1P7IfT0poNcyjc_2W8cPUuEtohOxsiYtI/view?usp=sharing" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" aria-label="View resume (opens in new tab)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Download Resume
+                View Resume
             </a>
             <a href="tel:+918550964470" class="btn btn-secondary" aria-label="Call phone number">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></svg>
@@ -524,74 +625,6 @@
 <div id="cursor"></div>
 <div id="cursor-ring"></div>
 
-<!-- Three.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-(function() {
-  const canvas = document.getElementById('hero-canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(3.5, 2.8, 5);
-  camera.lookAt(0, 0, 0);
-
-  const phoneMat = new THREE.MeshStandardMaterial({ color: 0x111114, metalness: 0.9, roughness: 0.15 });
-  const phone = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.4, 0.12), phoneMat);
-  const screenMat = new THREE.MeshStandardMaterial({ color: 0x0A0A0B, metalness: 0.3, roughness: 0.5, emissive: 0x1a1408, emissiveIntensity: 0.4 });
-  const screen = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.0, 0.01), screenMat);
-  screen.position.z = 0.07;
-  const accentMat = new THREE.MeshStandardMaterial({ color: 0xC9A84C, emissive: 0xC9A84C, emissiveIntensity: 0.6 });
-  const a1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.02, 0.02), accentMat);
-  a1.position.set(0, 0.4, 0.08);
-  const a2 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.02, 0.02), accentMat);
-  a2.position.set(-0.15, 0.1, 0.08);
-  const a3 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.02, 0.02), accentMat);
-  a3.position.set(0.075, -0.2, 0.08);
-  const group = new THREE.Group();
-  group.add(phone, screen, a1, a2, a3);
-  const card2 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.4, 0.1), new THREE.MeshStandardMaterial({ color: 0x1A1A1E, metalness: 0.7, roughness: 0.3 }));
-  card2.position.set(0.3, -0.2, -0.3); card2.rotation.z = 0.12;
-  const card3 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.4, 0.1), new THREE.MeshStandardMaterial({ color: 0x141418, metalness: 0.7, roughness: 0.3 }));
-  card3.position.set(-0.25, 0.15, -0.55); card3.rotation.z = -0.08;
-  group.add(card2, card3);
-  group.rotation.x = 0.3; group.rotation.y = -0.55;
-  scene.add(group);
-  const ambient = new THREE.AmbientLight(0xffffff, 0.3);
-  const goldLight = new THREE.PointLight(0xC9A84C, 2.5, 8);
-  goldLight.position.set(2, 2, 3);
-  const rimLight = new THREE.DirectionalLight(0x8080ff, 0.4);
-  rimLight.position.set(-3, 1, -1);
-  scene.add(ambient, goldLight, rimLight);
-
-  function resize() {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  let tRX = 0, tRY = 0, cRX = 0, cRY = 0;
-  document.addEventListener('mousemove', e => {
-    tRX = (e.clientY / window.innerHeight - 0.5) * 0.25;
-    tRY = (e.clientX / window.innerWidth - 0.5) * 0.4;
-  });
-  let t = 0;
-  function animate() {
-    requestAnimationFrame(animate);
-    t += 0.008;
-    group.position.y = Math.sin(t) * 0.08;
-    cRX += (tRX - cRX) * 0.04; cRY += (tRY - cRY) * 0.04;
-    group.rotation.x = 0.3 + cRX; group.rotation.y = -0.55 + cRY;
-    goldLight.intensity = 2.5 + Math.sin(t * 1.3) * 0.4;
-    renderer.render(scene, camera);
-  }
-  animate();
-})();
-</script>
 
 <!-- GSAP -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -677,6 +710,23 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     ScrollTrigger.getAll().forEach(t => t.kill());
     gsap.utils.toArray('.fade-up').forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+  }
+
+  // ── Photo parallax (desktop only) ────────────────────────────
+  if (window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches) {
+    const photo = document.getElementById('hero-photo');
+    let targetX = 0, targetY = 0, curX = 0, curY = 0;
+    const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    document.addEventListener('mousemove', e => {
+      targetX = (e.clientX - cx) * 0.015;
+      targetY = (e.clientY - cy) * 0.01;
+    });
+    (function raf() {
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
+      photo.style.transform = `translateX(${curX.toFixed(2)}px) translateY(${curY.toFixed(2)}px)`;
+      requestAnimationFrame(raf);
+    })();
   }
 </script>
 
